@@ -1,0 +1,54 @@
+
+<!-- templates/profile.html -->
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<h2>Profile Management</h2>
+
+<!-- Display Current Profile Picture -->
+{% if user.image_filename %}
+    <img
+        src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+        alt="Profile Picture"
+        width="150"
+        height="150"
+        style="object-fit: cover; border-radius: 50%;"
+    >
+{% else %}
+    <p>No profile picture uploaded yet.</p>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+
+    <!-- Display Name Input -->
+    <div>
+        <label for="display_name">Display Name:</label><br>
+        <input
+            type="text"
+            id="display_name"
+            name="display_name"
+            value="{{ user.display_name or '' }}"
+            placeholder="Enter your display name"
+            required
+        >
+    </div>
+
+    <!-- Profile Picture Upload -->
+    <div>
+        <label for="profile_image">Profile Picture:</label><br>
+        <input
+            type="file"
+            id="profile_image"
+            name="profile_image"
+            accept=".jpg,.jpeg,.png"
+        >
+    </div>
+
+    <button type="submit">Update Profile</button>
+
+</form>
+
+{% endblock %}

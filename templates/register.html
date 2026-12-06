@@ -1,0 +1,30 @@
+<!-- Modify the Register Template Layout -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Create a New Account</h2>
+<p>Please fill in the details below:</p>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.email.label }}<br>
+
+        <!-- Add Default Text and Class to Email Field -->
+        {{ form.email(size=30, class_="input-field", default="student@tup.edu.ph") }}<br>
+
+        <small>{{ form.email.description }}</small>
+    </div>
+
+    <div>
+        {{ form.password.label }}<br>
+        {{ form.password(size=30) }}
+    </div>
+
+    <div>
+        <!-- Use Bootstrap Button Class -->
+        {{ form.submit(class_="btn btn-primary") }}
+    </div>
+</form>
+{% endblock %}

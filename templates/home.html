@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Add Welcome Message in Home Page -->
+<h2>Welcome, student!</h2>
+
+<p>This app was built using Flask and Jinja2 templates.</p>
+
+<!-- Display User Profile on Dashboard -->
+{% if user %}
+    <h3>Welcome, {{ user.display_name or user.email }}!</h3>
+
+    {% if user.image_filename %}
+        <img
+            src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+            alt="Profile Picture"
+            width="150"
+            height="150"
+            style="object-fit: cover; border-radius: 50%;"
+        >
+    {% else %}
+        <p>No profile picture uploaded yet.</p>
+    {% endif %}
+{% endif %}
+
+{% endblock %}
